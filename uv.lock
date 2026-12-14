@@ -1,13 +1,13 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.10"
 resolution-markers = [
     "python_full_version >= '3.15'",
     "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version == '3.14.*' and sys_platform != 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'win32'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32'",
     "python_full_version == '3.11.*' and sys_platform != 'win32'",
     "python_full_version < '3.11' and sys_platform == 'win32'",
     "python_full_version < '3.11' and sys_platform != 'win32'",
@@ -44,6 +44,62 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/30/96/68200c946ebe2afac783f214cf1b35ef68cf748e95ee9a0790b0107a946a/aerospike-19.2.2-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:aa812ba95ab249f041432ad255be091da8412c8534442738b0773da80a5ab59a", size = 6017441, upload-time = "2026-06-16T00:03:42.547Z" },
     { url = "https://files.pythonhosted.org/packages/44/94/bf08aa869942333265a2cd575c7eb00c7ab80a759ff110dd77c9b13b85f9/aerospike-19.2.2-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:9da888da01f64873cfdb4fb2fb806c467000ca089353a2cfb86285e54411d38e", size = 6144116, upload-time = "2026-06-16T00:03:45.016Z" },
     { url = "https://files.pythonhosted.org/packages/45/46/9c1ce573453f5e7c06311485941c7e4cbb5fe53a1030ee702a502ff1cb64/aerospike-19.2.2-cp314-cp314-win_amd64.whl", hash = "sha256:534eadd567f05285840ac4ecd190367e2d5b0cf7098db7ff799c694e8b529a00", size = 3492076, upload-time = "2026-06-16T00:03:47.044Z" },
+]
+
+[[package]]
+name = "aerospike-native"
+version = "1.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "uvloop", marker = "sys_platform != 'win32'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/d5/d5/455a1d64859b9c6334892b62255bfc0a040c620a8b14d33b14c4dc9abcec/aerospike_native-1.1.0.tar.gz", hash = "sha256:67c03ed45125607e523de805fa81386325a14e9bb721493dca32350c41647081", size = 666077, upload-time = "2026-12-11T01:53:25.391Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1f/a5/f9cd92706ab569797b38660eccc35aaffbaf3ad3b7f3f6ffa4f7d2293c0f/aerospike_native-1.1.0-cp311-cp311-macosx_10_15_x86_64.whl", hash = "sha256:74d9a2fcbff73f6e3a60f0fff214a22ac4e79721e14215a5646499f8876d422f", size = 5784370, upload-time = "2026-12-11T01:52:21.565Z" },
+    { url = "https://files.pythonhosted.org/packages/b2/1a/cc44cdf7954afabbb1d747521d6cf0c5eb9ad3b2f27d4092f94ad9610520/aerospike_native-1.1.0-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:889ebd49e5d7a0ab86e9ef9148caea8878c32957dff52853b0143ebf6bcaa91f", size = 5551909, upload-time = "2026-12-11T01:52:23.82Z" },
+    { url = "https://files.pythonhosted.org/packages/d9/77/7810a0c52dbe3ab4102bf5d92d2e348489e10c4faefc8fcbc17ef7ce0ec9/aerospike_native-1.1.0-cp311-cp311-manylinux_2_28_aarch64.whl", hash = "sha256:edd7d9d9d3a593388bc19e5b75f001e099a0929a0bb905cd6bbc5f3953c10d63", size = 6081259, upload-time = "2026-12-11T01:52:25.852Z" },
+    { url = "https://files.pythonhosted.org/packages/4d/3d/1855ee8f649ea2a20bd485155befb0fef20daa51d4e7ce91bed0fa67a76e/aerospike_native-1.1.0-cp311-cp311-manylinux_2_28_x86_64.whl", hash = "sha256:0b441e00a73b628280313640d55aa16590d55a400b300d187e3699261139d0d3", size = 6089538, upload-time = "2026-12-11T01:52:27.919Z" },
+    { url = "https://files.pythonhosted.org/packages/64/23/8478825d557a6559c27253b6f49c2dd0638fd35c6dab1e4614afaf966c8b/aerospike_native-1.1.0-cp311-cp311-win_amd64.whl", hash = "sha256:674371fcb58701c0154a59bff91b2c4dac48dcc8cfae6259be44b616e856c47a", size = 5963037, upload-time = "2026-12-11T01:52:30.283Z" },
+    { url = "https://files.pythonhosted.org/packages/36/8c/cd3cac7f524baf3d798b743d93fcc71ba514455be2e83ef8bdca2a12b836/aerospike_native-1.1.0-cp312-cp312-macosx_10_15_x86_64.whl", hash = "sha256:f5cd354a678bbfcc3cd3ebd433d60db9adb011d2771d697f7cc987c8e62bd10f", size = 5842175, upload-time = "2026-12-11T01:52:31.867Z" },
+    { url = "https://files.pythonhosted.org/packages/ce/a0/34f152dd0e59fd908a4132a4614c03f0846d142aae8ea2debdf3301244c8/aerospike_native-1.1.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:179a77f4162c41367ded813f22167bd5461a8be532eed517fb31b80ca4d16f4d", size = 5513609, upload-time = "2026-12-11T01:52:33.887Z" },
+    { url = "https://files.pythonhosted.org/packages/7e/25/d0dc3c4a23cc7fcea7f736b1cc506a35c515a0515f7ac3e4adeb537473b7/aerospike_native-1.1.0-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:82e11f704fc3f9070ab321b76f34f6430d6ed966dc0c840ee6fa7456c72cea22", size = 6068920, upload-time = "2026-12-11T01:52:36.555Z" },
+    { url = "https://files.pythonhosted.org/packages/21/1a/7392afdacae5fe4e32a08f76d2001c9ebfd312da78fb89ea67872fa2418d/aerospike_native-1.1.0-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:5b9ae68181f22ab72c32075c895bf61b7e76018353cb219250078ad351847d7c", size = 6085071, upload-time = "2026-12-11T01:52:38.439Z" },
+    { url = "https://files.pythonhosted.org/packages/90/dd/bec9bf51cc72e3544c87a2ac45e063ad131b7b370796fc1fa75876f63c77/aerospike_native-1.1.0-cp312-cp312-win_amd64.whl", hash = "sha256:499ae80101bfd8b4b46df652ff911af1a1887b12b754248276b8fe515d689a3d", size = 5960174, upload-time = "2026-12-11T01:52:40.03Z" },
+    { url = "https://files.pythonhosted.org/packages/2b/1d/8bf17c544726b0f146a02c5fc9ab332fb77f532a2f952addb53737bb0fe0/aerospike_native-1.1.0-cp313-cp313-macosx_10_15_x86_64.whl", hash = "sha256:b5e193eb9389d847b919792035028bf98ed351b22f4996906f5a250025290f7b", size = 5843145, upload-time = "2026-12-11T01:52:41.962Z" },
+    { url = "https://files.pythonhosted.org/packages/29/bb/744a21801009ddca16333370ddb0d1a8d7f14bc082102d6439554b577191/aerospike_native-1.1.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:bd0bd7605fe656b18a9a129f768aed5c0653b1a162ffdaecdb23a521b09cafd7", size = 5513403, upload-time = "2026-12-11T01:52:43.717Z" },
+    { url = "https://files.pythonhosted.org/packages/d4/a3/d58e53b9e19a1ded0e0eb2afae597a80d9c2eedecb66187d825d7928872a/aerospike_native-1.1.0-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:078d5f3cb1a3d49416379f085d60fba0b581acc10961a9c34210becb1319ffa3", size = 6069171, upload-time = "2026-12-11T01:52:45.666Z" },
+    { url = "https://files.pythonhosted.org/packages/2c/43/75d310a69bf5243c1e21cb02dc7b0f00aacda2ab8034d4b9fde9f26e6032/aerospike_native-1.1.0-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:7dc52596e7b7daf92439a5407e74250013b9a8e677ecb69d9424229a3745d3e6", size = 6085374, upload-time = "2026-12-11T01:52:47.615Z" },
+    { url = "https://files.pythonhosted.org/packages/c2/45/6eb0c793e8cda9f331c1e2a301aa440a3cfc397f3cb0ae5ba81e98e8d031/aerospike_native-1.1.0-cp313-cp313-win_amd64.whl", hash = "sha256:5dec431d50746d095ccff388df7ecd2d04c32527d9479fb894719d4d5d8965d8", size = 5960870, upload-time = "2026-12-11T01:52:50.212Z" },
+    { url = "https://files.pythonhosted.org/packages/f8/69/3aef0c4eefde8b959f5ac216835dc500e17876d0c656f68a55e2df7411af/aerospike_native-1.1.0-cp314-cp314-macosx_10_15_x86_64.whl", hash = "sha256:e8226517a43215a271b7a7a2c09cc8899d37dc8643841fa431cb568d7e26f721", size = 5822650, upload-time = "2026-12-11T01:52:52.828Z" },
+    { url = "https://files.pythonhosted.org/packages/e6/df/81354b73287ffdca73721770411b04d28e199386bc78953aaea801cdc1ed/aerospike_native-1.1.0-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:6a83560ffb1e4d15cd5542ad6eddd4f8755fd6173d883fda010f0d9b03fc38a7", size = 5491428, upload-time = "2026-12-11T01:52:55.271Z" },
+    { url = "https://files.pythonhosted.org/packages/7f/42/5d0e93f366683a40e1843f7552d50cc767ea5ee84e1663009a92dfb3ba4b/aerospike_native-1.1.0-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:20aa9e5f405cbd04d60c55a1c3e6549fced1ab1009a2ee34a87173887e1fe9a2", size = 6064999, upload-time = "2026-12-11T01:52:57.838Z" },
+    { url = "https://files.pythonhosted.org/packages/eb/bd/a961aceb0f3f8c5a51748da8b7071950b60cedc7e8499367f7c993c16c37/aerospike_native-1.1.0-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:7152923aca6cd343a72dd81215d42e03ee454e7591401f7a9afea72a730b6c08", size = 6078372, upload-time = "2026-12-11T01:52:59.727Z" },
+    { url = "https://files.pythonhosted.org/packages/11/3c/37973ccf77e834f1760a3171a3ea0c3c16d27738aae3dc1bc99538d75bb5/aerospike_native-1.1.0-cp314-cp314-win_amd64.whl", hash = "sha256:b2f66facbf0f6a2af4a9d57731a419c9b2765eac8c25014e368bec8c66be62e3", size = 5951420, upload-time = "2026-12-11T01:53:01.816Z" },
+    { url = "https://files.pythonhosted.org/packages/59/02/f7dba7917020849be5635658fd49b52d176ef3f5e52055c5bbd2a7528de2/aerospike_native-1.1.0-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:ee288bf7ced2e40448f9c6387f9721b091683ced786549aeac29a469495008a7", size = 5465644, upload-time = "2026-12-11T01:53:03.714Z" },
+    { url = "https://files.pythonhosted.org/packages/d2/91/698f7b33da5bcaf1d8e4fa6c9e66aad49e3f2aa05b615c3ded02b8601429/aerospike_native-1.1.0-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:76dd9c39614fc13d89965f7e03d1af2e0094f5d234f1b2934b70a4de05ca7940", size = 6026164, upload-time = "2026-12-11T01:53:05.759Z" },
+    { url = "https://files.pythonhosted.org/packages/30/7d/e8607a137f6317e08e241b9f88eb971c6689ba0833dcea96f8e23c1d416a/aerospike_native-1.1.0-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:2f729389e5cd6a54a7df23209898c1517e8c401b8d1cddf651870d8477ee7fdb", size = 6044321, upload-time = "2026-12-11T01:53:07.434Z" },
+    { url = "https://files.pythonhosted.org/packages/5b/f5/8875f8ef5ecc5773952aa265d5f6762d7114c30a354631ae4833b83da0d1/aerospike_native-1.1.0-cp315-cp315-macosx_10_15_x86_64.whl", hash = "sha256:0937cd72e0971aed20e22da9b12792f831559a92e2b38cbe20a67448bb606eb9", size = 5822358, upload-time = "2026-12-11T01:53:09.997Z" },
+    { url = "https://files.pythonhosted.org/packages/9b/42/6debb6ba45245fb92e89c9c70cc4bab418da799bbb6aa75651881a7625b1/aerospike_native-1.1.0-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:a690ca2623bfeb59f930bdce0ddf2b44189079654b79fd5e39fc2717f24ee7d6", size = 5491479, upload-time = "2026-12-11T01:53:12.124Z" },
+    { url = "https://files.pythonhosted.org/packages/f1/0c/748dba018d8f0f268c6ba0409f77256c7d86bbc70df16df264d576fd61c0/aerospike_native-1.1.0-cp315-cp315-manylinux_2_28_aarch64.whl", hash = "sha256:f6a836045b4c1e6331ba97f51bfc3a37c2d8a8d9c21f11eb9db0d03856052a47", size = 6065247, upload-time = "2026-12-11T01:53:14.165Z" },
+    { url = "https://files.pythonhosted.org/packages/67/46/bef0945f2f552c779dbfeef983e4bf3278b79ed29abedd4c5de7b0e3aa91/aerospike_native-1.1.0-cp315-cp315-manylinux_2_28_x86_64.whl", hash = "sha256:7eda79c0e8452cb204a5d3935f495d76f3a1bf90642999c6ba87cc11a6111460", size = 6078526, upload-time = "2026-12-11T01:53:15.854Z" },
+    { url = "https://files.pythonhosted.org/packages/0b/e9/e96f01dc4e39d136197a62995df3cc06927eeca66c8a996477ff6d812d79/aerospike_native-1.1.0-cp315-cp315-win_amd64.whl", hash = "sha256:b95d1b73506e59221ce8119c3711a90cfd3b8c13667c1516ec66c3a438734b45", size = 5951761, upload-time = "2026-12-11T01:53:17.641Z" },
+    { url = "https://files.pythonhosted.org/packages/a7/08/b1cc837d25ac2c885c0ba848216a974329ecad815a8ce54709c0690c5f2b/aerospike_native-1.1.0-cp315-cp315t-macosx_11_0_arm64.whl", hash = "sha256:3761b039975586949b2f5f3f70f23050a785ed890d1dcf2410f81111e0a86c04", size = 5465912, upload-time = "2026-12-11T01:53:19.557Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/e4/b46bbd5aa686083e80bbcf29af4ec3996531c43c3260c8dceb14df8efd90/aerospike_native-1.1.0-cp315-cp315t-manylinux_2_28_aarch64.whl", hash = "sha256:fd3b94748fe128f9fbcbc7ba42cd0f25211adb9d6487e9f4428f67edf03239d6", size = 6025998, upload-time = "2026-12-11T01:53:22.071Z" },
+    { url = "https://files.pythonhosted.org/packages/16/1d/c0f5276cc0b111974a6de6eeaa49ca3261e24368e93e43df722abd7b8400/aerospike_native-1.1.0-cp315-cp315t-manylinux_2_28_x86_64.whl", hash = "sha256:c178a9b939245a727719569d67e1eca209845bc1cc6319c8ac0b42757296f43a", size = 6044507, upload-time = "2026-12-11T01:53:23.857Z" },
+]
+
+[[package]]
+name = "aerospike-sdk"
+version = "1.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "aerospike-native" },
+    { name = "pyyaml" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ea/97/f4597688957903b1620ef6c834ae47085180f9ffcb9e3d0a476b4c9fce3e/aerospike_sdk-1.1.0.tar.gz", hash = "sha256:23962496470e697b9c3de2a045feee7f874d3addd7230a5dde3ed98f37227c40", size = 370038, upload-time = "2026-12-11T23:29:17.675Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/09/6f/70e0773ee61effa9ab986ac161f13f2e1de5685dbd1bd61cc0e9f21ffd32/aerospike_sdk-1.1.0-py3-none-any.whl", hash = "sha256:2ca430273de16550622b2058851a849d84a5f48a8d4c6076f13337ad0a48fcb5", size = 427902, upload-time = "2026-12-11T23:29:16.135Z" },
 ]
 
 [[package]]
@@ -794,8 +850,8 @@ resolution-markers = [
     "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version == '3.14.*' and sys_platform != 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'win32'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32'",
     "python_full_version == '3.11.*' and sys_platform != 'win32'",
 ]
 dependencies = [
@@ -2074,8 +2130,8 @@ resolution-markers = [
     "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version == '3.14.*' and sys_platform != 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'win32'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32'",
     "python_full_version == '3.11.*' and sys_platform != 'win32'",
 ]
 dependencies = [
@@ -2445,8 +2501,8 @@ resolution-markers = [
     "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version == '3.14.*' and sys_platform != 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'win32'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32'",
     "python_full_version == '3.11.*' and sys_platform != 'win32'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/6a/51/63fe664f3908c97be9d2e4f1158eb633317598cfa6e1fc14af5383f17512/networkx-3.6.1.tar.gz", hash = "sha256:26b7c357accc0c8cde558ad486283728b65b6a95d85ee1cd66bafab4c8168509", size = 2517025, upload-time = "2025-12-08T17:02:39.908Z" }
@@ -3895,8 +3951,8 @@ resolution-markers = [
     "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version == '3.14.*' and sys_platform != 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'win32'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32'",
     "python_full_version == '3.11.*' and sys_platform != 'win32'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/aa/2a/9618a122aeb2a169a28b03889a2995fe297588964333d4a7d67bdf46e147/rpds_py-2026.6.3.tar.gz", hash = "sha256:1cebd1337c242e4ec2293e541f712b2da849b29f48f0c293684b71c0632625d4", size = 64051, upload-time = "2026-06-30T07:17:53.009Z" }
@@ -4123,10 +4179,14 @@ dev = [
     { name = "pytest-asyncio" },
     { name = "ruff" },
 ]
+vector = [
+    { name = "aerospike-sdk", marker = "python_full_version >= '3.11'" },
+]
 
 [package.metadata]
 requires-dist = [
     { name = "aerospike", specifier = ">=15.0.0" },
+    { name = "aerospike-sdk", marker = "python_full_version >= '3.11' and extra == 'vector'", specifier = "==1.1.0" },
     { name = "boto3", marker = "extra == 'benchmark'", specifier = ">=1.34.0,<2.0.0" },
     { name = "markdown", marker = "extra == 'benchmark'", specifier = ">=3.6,<4.0.0" },
     { name = "matplotlib", marker = "extra == 'benchmark'", specifier = ">=3.9.0,<4.0.0" },
@@ -4138,7 +4198,7 @@ requires-dist = [
     { name = "strands-agents", specifier = ">=1.0.0" },
     { name = "xhtml2pdf", marker = "extra == 'benchmark'", specifier = ">=0.2.14,<0.3.0" },
 ]
-provides-extras = ["dev", "benchmark"]
+provides-extras = ["dev", "benchmark", "vector"]
 
 [[package]]
 name = "strands-agents"
@@ -4330,6 +4390,62 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/f2/0f/3f86e61397dd33bf2ccf28188c40db6a740658aeebbbf6e7dbc101a1f487/uvicorn-0.52.4.tar.gz", hash = "sha256:73acfee47a0b133c5de13d219492d62d8a31e935f4fe6e41a232451a15379f86", size = 100627, upload-time = "2026-08-19T06:27:41.821Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/f1/79/4a20b54ab0491485ccd8c077db2d39187c7f12b3e15485d38a7be37c81b4/uvicorn-0.52.4-py3-none-any.whl", hash = "sha256:f86e41a149d7d05a9969337e3946a9c171c06a5d42680896daaba624aeac8da1", size = 79871, upload-time = "2026-08-19T06:27:40.36Z" },
+]
+
+[[package]]
+name = "uvloop"
+version = "0.24.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/4f/07/10cae3b876535a0b9d7fedbafb15a25b3c076aad6908cf06810c9447c453/uvloop-0.24.0.tar.gz", hash = "sha256:5249873ab53a31c2593c5edcfe0cbb334c733b3f15740e0b8576bb3b66c7ce3b", size = 2645068, upload-time = "2026-12-08T21:15:19.433Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/63/58/59d270d3556e465d115ebebb4ccc9cc6cc5c778f7fb631f7f3cce29518fc/uvloop-0.24.0-cp310-cp310-macosx_10_9_universal2.whl", hash = "sha256:ccc92ce1e88bab9ab6418648b4499876d1e9c086b84b00528ba1adb18cf94694", size = 1422955, upload-time = "2026-12-08T21:13:53.782Z" },
+    { url = "https://files.pythonhosted.org/packages/90/3c/bde7d5b4995ff5d8bb4c686644b326ecba079cab947ec2d5e288cfbaab8e/uvloop-0.24.0-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:ede335c8e4dedef1107aec41047f99efd37e65ef6de8101d5b6922b7a9cf5680", size = 782084, upload-time = "2026-12-08T21:13:55.387Z" },
+    { url = "https://files.pythonhosted.org/packages/df/60/b25b0379276c20ffcc69113b53cbf6025a542d47f1202c32116fd907ac40/uvloop-0.24.0-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:cb364995da8721f852047fd4809134c1fcd7151586e856c54829355a2c8948f3", size = 3807765, upload-time = "2026-12-08T21:13:56.699Z" },
+    { url = "https://files.pythonhosted.org/packages/2b/7a/aab524c32f3c0fcd1ac38dd0a7b4580dcfd6acd15d72dd7a50066904d387/uvloop-0.24.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:3d52479268bdf615f0f257f62d1ecdccb1a6f576c8ab32e29d1ebd4c566cd668", size = 3858971, upload-time = "2026-12-08T21:13:58.144Z" },
+    { url = "https://files.pythonhosted.org/packages/f3/88/7645d048fb4f6d407147fd521ed2e5637d69d2b2145e80952392c98c76c5/uvloop-0.24.0-cp310-cp310-musllinux_1_2_aarch64.whl", hash = "sha256:dacfc01a3e88a2d2619d63317d57fc0f40516a64fe2da4c1d53964d7f24550d6", size = 3670462, upload-time = "2026-12-08T21:13:59.599Z" },
+    { url = "https://files.pythonhosted.org/packages/2b/8a/9c9c94c37f9531f6dc183186f35189ef1860b8d8324c917ceb48a9628103/uvloop-0.24.0-cp310-cp310-musllinux_1_2_x86_64.whl", hash = "sha256:a449d91c80afec23e20e4576cfddca0b0d7df4b4ca606fb4729266efe50339a5", size = 3771039, upload-time = "2026-12-08T21:14:01.011Z" },
+    { url = "https://files.pythonhosted.org/packages/b4/b0/fcb902293ca4741f46753eabf5a5480c75873d0d5d2231dcaaa3b342e8dd/uvloop-0.24.0-cp311-cp311-macosx_10_9_universal2.whl", hash = "sha256:89c94946710c586839562b0130239c0b7e7600b511c2accb99932209d5e2746a", size = 1417420, upload-time = "2026-12-08T21:14:02.385Z" },
+    { url = "https://files.pythonhosted.org/packages/33/e2/0d4e408e54f871fd25bdea2695b2360195d9b156af4240fe6ea515dac1ab/uvloop-0.24.0-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:80f35b08a7a0e6edf85a10c0ede8d327796c2e3e3eb250b7d4fd72150a3267a6", size = 780725, upload-time = "2026-12-08T21:14:03.931Z" },
+    { url = "https://files.pythonhosted.org/packages/23/1e/397db09f11c45a85d86e1080a86f123e83a1b5bd312ed2c62ef40556c5eb/uvloop-0.24.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:7378b8c4872dfed774a23dc6f29c8ea89744419cd97f016c036f9f99e95859d6", size = 3907526, upload-time = "2026-12-08T21:14:05.561Z" },
+    { url = "https://files.pythonhosted.org/packages/96/b7/350885b04ed7c4e858917d6f2152d63ca91083ede1681bb63035104ea223/uvloop-0.24.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:56b82edd85f487032230129a86b28dd64a10feee3be10fe82264e094b58347a8", size = 3964961, upload-time = "2026-12-08T21:14:07.229Z" },
+    { url = "https://files.pythonhosted.org/packages/3f/41/ebaa13f884039443c68ade89e134fbf32d8991d2e93b5da48ca18a21f0d6/uvloop-0.24.0-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:9adc82c12651b94b24f5d2023fd2212a1f39041e1ab232fe35e89b1888431d7a", size = 3771010, upload-time = "2026-12-08T21:14:08.596Z" },
+    { url = "https://files.pythonhosted.org/packages/95/5c/27e4b41974a0609401fb43ba1e358df38949f89ca47f9aff4691a41d3900/uvloop-0.24.0-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:f00de788e47139f6c5722e06d7ef751a19725ac1108e3e2453632314c9e197fc", size = 3876334, upload-time = "2026-12-08T21:14:10.05Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/e3/8caf4188d7daa887f9727dfb5f7c2035d096cc5e92411c4d77e852e71bfa/uvloop-0.24.0-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:06e00a1e65db34189c5ad61e6242a8a4584b0c3c40f1af10896559cedc6b6fa6", size = 1394926, upload-time = "2026-12-08T21:14:11.753Z" },
+    { url = "https://files.pythonhosted.org/packages/87/a2/68f58f62507c07d5c2ab18211140b86c0adae7f6d0c338731f5003edb962/uvloop-0.24.0-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:fb7915b4a8cc198c5b52c04e48be9d8a11c30721f0e3700f7dd07ed1e5b78f70", size = 769879, upload-time = "2026-12-08T21:14:13.071Z" },
+    { url = "https://files.pythonhosted.org/packages/61/a3/9cce18bafd5ddc6a7b712f885cf97c658f0f1b5248d11ea5aae53b37480b/uvloop-0.24.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:7826b3a9b81656f85886cc2b704a01540e7e021c55aeed0c7772b0c70d77f8da", size = 4438791, upload-time = "2026-12-08T21:14:14.383Z" },
+    { url = "https://files.pythonhosted.org/packages/73/a6/9095927cadc099ad7d101027e3a0a02e919d5c6a51ded17a8df5f857c828/uvloop-0.24.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:d4b46b9b381bdab5fcd12b0757a96333c8c89b5ea97613a73b71f9ffef8d9956", size = 4549068, upload-time = "2026-12-08T21:14:17.923Z" },
+    { url = "https://files.pythonhosted.org/packages/a0/1b/62e9610fb4b56315b8f374c900749face5e4936877b5cd9860dbc2f97f3f/uvloop-0.24.0-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:ca0b679a9df39d1e49b91efc3b774fc2a7e2cacdf5c0ba3e0388c119778a0016", size = 4249898, upload-time = "2026-12-08T21:14:19.352Z" },
+    { url = "https://files.pythonhosted.org/packages/18/b8/a9f89d7784c419dba179d6d5fe9748e9a08e91ad668b80a4d491c7ab1f63/uvloop-0.24.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:9394e1e3a05af7b0aa4f314b8a27d3dfacae9fcd8784052f20db310faa7da1a6", size = 4413002, upload-time = "2026-12-08T21:14:20.93Z" },
+    { url = "https://files.pythonhosted.org/packages/f1/d7/785954eddf3bec5280146c786212ca96040fcb623fb8198471353b2f8281/uvloop-0.24.0-cp313-cp313-macosx_10_13_universal2.whl", hash = "sha256:380c4f1620b35e8eeae9b26823ba7cae85c1831b1ddd316689fd696df3c4dd82", size = 1414740, upload-time = "2026-12-08T21:14:22.39Z" },
+    { url = "https://files.pythonhosted.org/packages/80/82/d01ccc6091731ddee337cb6991528d46a0304aed2dff01e7696850c35a0a/uvloop-0.24.0-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:ad7796d5bb3866720b10eca5577cbf7a374052fa3564b022ffb2b23a8cbf5bee", size = 779675, upload-time = "2026-12-08T21:14:23.721Z" },
+    { url = "https://files.pythonhosted.org/packages/2c/94/1e50a2269f71e1c40a6177a7f0ada334c2ea4579bb1b1b5f809800b43434/uvloop-0.24.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:b2c8955472206060b26107158e19db071a4c96feaa21f9a17314e188716320ce", size = 4408191, upload-time = "2026-12-08T21:14:25.106Z" },
+    { url = "https://files.pythonhosted.org/packages/29/7b/24a67730c481018d24d1f741f7a2ee70dd1558ee0fef68ba1fe07011cc29/uvloop-0.24.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:11ae276915df093f3d8981ced45b2f0922bee52803cb67afe1e5e021b8007727", size = 4494669, upload-time = "2026-12-08T21:14:26.708Z" },
+    { url = "https://files.pythonhosted.org/packages/a7/0b/6f827de6396f2db233056ddaac5cd05bdee98ddb879890a535c40a64d86c/uvloop-0.24.0-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:518283a064a9eefd8737ca981f1d6b258120afe5e6b9742e9c6caeed16657362", size = 4235895, upload-time = "2026-12-08T21:14:28.193Z" },
+    { url = "https://files.pythonhosted.org/packages/a1/82/3da5b070885688795fb07b894376956ba113a4147f01c245c9213859f8b2/uvloop-0.24.0-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:89db2d9d035597d18d246f80d67fb0d492231bfa60101623297d02f8d8cd9559", size = 4366299, upload-time = "2026-12-08T21:14:30.128Z" },
+    { url = "https://files.pythonhosted.org/packages/5e/e7/e8595ddc8f1948f165ed13e84707a2eefd3e5bd5eb1ca882d89a2faf0de5/uvloop-0.24.0-cp314-cp314-macosx_10_15_universal2.whl", hash = "sha256:58531543394a336e0beff8aa9917b6b78050ffcac3b38a22226c30fd59333186", size = 1423069, upload-time = "2026-12-08T21:14:31.873Z" },
+    { url = "https://files.pythonhosted.org/packages/29/4a/2772fabe8d9158bbdc34b6917d2c549ff5d757e05beb9a62817f31c4b1fa/uvloop-0.24.0-cp314-cp314-macosx_10_15_x86_64.whl", hash = "sha256:2dd736e79ba26540f33be78620a3c5e49df741a43b2b5cbde15ad1397cb3add9", size = 785327, upload-time = "2026-12-08T21:14:33.144Z" },
+    { url = "https://files.pythonhosted.org/packages/cc/13/10993485f7095e5e3dc8522c364f114b21d9738c15b21fc74008d80712b4/uvloop-0.24.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:204e0ab8219dbac3e7f6a8a4122d85565d0eaf93ed7ebffc60183b151687cfed", size = 4393569, upload-time = "2026-12-08T21:14:34.773Z" },
+    { url = "https://files.pythonhosted.org/packages/29/a6/fb9f44d7090c379b1c8af7861969f26e84a14c5b4752f3012157b95c0009/uvloop-0.24.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:ea484467bd3b82397cc68434064740ce432823c8520b2e75608a968c5543a4bb", size = 4436667, upload-time = "2026-12-08T21:14:36.39Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/15/25de1d8949a8c4c6e33c6b152f68aa36380ace6ed2c1bb6ce9fe604e4c80/uvloop-0.24.0-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:d9037033e172819926a03900243aa3879a15f58ac492e5885369cc9e2623664f", size = 4229089, upload-time = "2026-12-08T21:14:37.771Z" },
+    { url = "https://files.pythonhosted.org/packages/57/72/8021b582de9355c90c1d28118eea8525f37a541683e5d5a38390835faf67/uvloop-0.24.0-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:98f824fdbe169fb36ecd9a4864f68741f41893c309e11f36af038b5cae54f7c0", size = 4313104, upload-time = "2026-12-08T21:14:41.614Z" },
+    { url = "https://files.pythonhosted.org/packages/02/b2/7e6886838b605602e1066fbb972b9ab4d443a83f2161f0b83512bde05052/uvloop-0.24.0-cp314-cp314t-macosx_10_15_universal2.whl", hash = "sha256:e9ead7deeac878b3597ee9fdf379b22613535cc045dae035089054b546c04104", size = 1495712, upload-time = "2026-12-08T21:14:43.983Z" },
+    { url = "https://files.pythonhosted.org/packages/70/4d/d465763d31e9ef59c7e85c612fc1c0cd52f7719cc31598adb8f24321d5ed/uvloop-0.24.0-cp314-cp314t-macosx_10_15_x86_64.whl", hash = "sha256:c9ac0284f5a21eb3d126cd252c1039b42e3ef23caf5cb0e78613fed1f10cae86", size = 819982, upload-time = "2026-12-08T21:14:45.261Z" },
+    { url = "https://files.pythonhosted.org/packages/5d/98/d6a6913ff101837bb78c4491f547f599aa397f4a85861eb4ee966f4e3c4c/uvloop-0.24.0-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:7f7004f8fd759029464da932e9d0ef67266c52e0772fac9266392c25f82345f9", size = 4745613, upload-time = "2026-12-08T21:14:46.671Z" },
+    { url = "https://files.pythonhosted.org/packages/19/05/d5a55e64d8ddea8dfae087168bbc124d1df73022e9b1fe9bd6b7acd19515/uvloop-0.24.0-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:52f083a6fa06b3510152d36a70434b4c01a61b094602148dee76eed5d58337ed", size = 4588227, upload-time = "2026-12-08T21:14:48.174Z" },
+    { url = "https://files.pythonhosted.org/packages/0d/79/ff0cd2a747d25e78b8406e6efe1398ea65369e146ed6fb0fc3cf50e7a472/uvloop-0.24.0-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:cf276be66d37459b629855a23a3491cbd2109650e1f10fbbcb239ca9adca5172", size = 4432549, upload-time = "2026-12-08T21:14:49.61Z" },
+    { url = "https://files.pythonhosted.org/packages/f1/c7/b275dfc3d96f9853a3b44685efd7ba5140d7f6d8652179125fc422f067e7/uvloop-0.24.0-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:ee589a643be984180baf8c3aab865cc0a214207f86654866e752563062f26eb8", size = 4406455, upload-time = "2026-12-08T21:14:51.05Z" },
+    { url = "https://files.pythonhosted.org/packages/09/54/ca7b40e459e09f4661346e77e77e710bc4fc6291a5bf702921c4ee7fb27e/uvloop-0.24.0-cp315-cp315-macosx_10_15_universal2.whl", hash = "sha256:50d4d316d0ff52300a50687dc124a7d3116f4925a0edb8b7325d6d63a662f538", size = 1420230, upload-time = "2026-12-08T21:14:52.677Z" },
+    { url = "https://files.pythonhosted.org/packages/94/f4/9255628c87d28aa514cdecc6fb3b607fc3bfc3e956e6736e591374008e60/uvloop-0.24.0-cp315-cp315-macosx_10_15_x86_64.whl", hash = "sha256:d5e50a11b4829547062ab432a2d774063988123ffc715edf395f82e9827797ab", size = 785092, upload-time = "2026-12-08T21:14:54.017Z" },
+    { url = "https://files.pythonhosted.org/packages/f9/10/e0a9f6fb9a79856a743e13e0d2807da6d451e5807f72d6b6ea4a83186509/uvloop-0.24.0-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:0f7ae61024b0f0e4a833858c495149fb8e1e4bf8e9aa612c1f09e5dcd303c1c8", size = 4392689, upload-time = "2026-12-08T21:14:55.344Z" },
+    { url = "https://files.pythonhosted.org/packages/c6/15/b6a28f7babd7f855417f13d98a9f3c4b0a532472a39030c223a8d5b9f454/uvloop-0.24.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:0dbed8c6e8d63b68046a8bede1b7cb07bc57adae1b19a3680e82cf64ad10d905", size = 4464410, upload-time = "2026-12-08T21:14:56.922Z" },
+    { url = "https://files.pythonhosted.org/packages/51/ba/c545b4b4b7e902b8de3702ca15733736b44b863582019f2e4b6e2ba96e39/uvloop-0.24.0-cp315-cp315-musllinux_1_2_aarch64.whl", hash = "sha256:a3368abe93a3ac2bb7ee923bf020bd29d2cd5beaf6fea07a5a1c8297c61c0db5", size = 4227602, upload-time = "2026-12-08T21:14:58.504Z" },
+    { url = "https://files.pythonhosted.org/packages/a5/7b/ba6e262e9becc0c9d4290cce287aad3b5641012c3a8691c3a8aa919ee833/uvloop-0.24.0-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:c4e256c5811ea123db4af5766d587696a02325639f4837126427cc4c03ffd2a3", size = 4334146, upload-time = "2026-12-08T21:14:59.992Z" },
+    { url = "https://files.pythonhosted.org/packages/6c/b9/60aaf2f812988c434e80645fd8bb832eae246f9eb42167b24a800af22931/uvloop-0.24.0-cp315-cp315t-macosx_10_15_universal2.whl", hash = "sha256:c0cb93511a29261307db3fa768a9f8c7f317cfece138da8e3b882212edd51ab9", size = 1494265, upload-time = "2026-12-08T21:15:01.357Z" },
+    { url = "https://files.pythonhosted.org/packages/c7/e2/17d6f79a395d89f359a4eb40bd9faa2f5c2c5ee4e4c8f1489303be73e424/uvloop-0.24.0-cp315-cp315t-macosx_10_15_x86_64.whl", hash = "sha256:423ef07d5dd8ca75ac215068b833e5e71b6e3849a76254996a7adaa6e162b1f0", size = 818877, upload-time = "2026-12-08T21:15:02.661Z" },
+    { url = "https://files.pythonhosted.org/packages/03/1f/4a834883ce884ec35bfbf467f55642311545a5d1483892f1df57fb056cd4/uvloop-0.24.0-cp315-cp315t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:dfe91066991d3eb97097f7b6bee6b2aa4c866273b347d49d369e1904e1b32f6b", size = 4741873, upload-time = "2026-12-08T21:15:04.17Z" },
+    { url = "https://files.pythonhosted.org/packages/56/9a/84042ba1da4cf9eb43c02e905eb814be9c6cbb35bf1f581b1cad363c52ee/uvloop-0.24.0-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:021c94e41ec70a78f3d4f473e537291d01e2908fe1f73bd2c242d7bc0c469bf2", size = 4673979, upload-time = "2026-12-08T21:15:05.776Z" },
+    { url = "https://files.pythonhosted.org/packages/f4/93/a0a3bb796c8252814e3f88d035b7ffead38c42cd05b7d9a1f4105f2d0b38/uvloop-0.24.0-cp315-cp315t-musllinux_1_2_aarch64.whl", hash = "sha256:4008b001772102029cba6279f94318c4bd749ec45c231addff3d9ae081aa8384", size = 4430330, upload-time = "2026-12-08T21:15:07.184Z" },
+    { url = "https://files.pythonhosted.org/packages/dc/8f/07da1a09ffd2c329ea79a1e97200b332fc35383d93f82dd9d115085751e0/uvloop-0.24.0-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:08253e5d14f28c275a5ab8c20a7ff4e2f523714dc67cda8dba8152fcb5260a73", size = 4475348, upload-time = "2026-12-08T21:15:09.319Z" },
 ]
 
 [[package]]

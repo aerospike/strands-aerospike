@@ -43,6 +43,7 @@ benchmark = [
     "markdown>=3.6,<4.0.0",
     "xhtml2pdf>=0.2.14,<0.3.0",
 ]
+vector = ["aerospike-sdk==1.1.0; python_version >= '3.11'"]
 
 [project.urls]
 Homepage = "https://github.com/aerospike/strands-aerospike"
@@ -78,4 +79,8 @@ disallow_untyped_defs = true
 
 [[tool.mypy.overrides]]
 module = ["aerospike", "aerospike.*", "aerospike_helpers", "aerospike_helpers.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["aerospike_sdk", "aerospike_sdk.*"]
 ignore_missing_imports = true
