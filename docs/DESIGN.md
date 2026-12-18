@@ -4,11 +4,11 @@
 persistence interfaces the [Strands Agents Python SDK](https://github.com/strands-agents/harness-sdk)
 already defines, rather than inventing a new extension point:
 
-| Strands interface | This package |
-|---|---|
-| `strands.storage.storage.Storage` | `AerospikeStorage` |
-| `strands.session.session_repository.SessionRepository` (used via `RepositorySessionManager`) | `AerospikeSessionManager` |
-| `strands.memory.types.MemoryStore` | `AerospikeMemoryStore` (lexical), `AerospikeVectorMemoryStore` (optional semantic) |
+| Strands interface                                                                            | This package                                                                       |
+| -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `strands.storage.storage.Storage`                                                            | `AerospikeStorage`                                                                 |
+| `strands.session.session_repository.SessionRepository` (used via `RepositorySessionManager`) | `AerospikeSessionManager`                                                          |
+| `strands.memory.types.MemoryStore`                                                           | `AerospikeMemoryStore` (lexical), `AerospikeVectorMemoryStore` (optional semantic) |
 
 Each is a companion, installable package (`strands-aerospike`) that depends on
 `strands-agents`, not a fork or patch of it.
@@ -40,7 +40,7 @@ values under arbitrary keys.
 
 - **One record per key**, in a configurable set (default `strands_storage`). The key
   is stored explicitly in a `k` bin (bin name kept to a single character; Aerospike
-  bin names cap at 15) because `list()` needs to filter and return the *user* key,
+  bin names cap at 15) because `list()` needs to filter and return the _user_ key,
   and a digest-based primary key cannot be reversed back to it.
 - **`list(prefix)` filters server-side.** A scan of the set applies a compiled
   `CmpRegex` filter expression on the `k` bin (`^` + the escaped prefix), so
@@ -49,8 +49,8 @@ values under arbitrary keys.
   ordered keyspace to exploit here, so a filtered scan is the correct trade-off for
   an operation that is fundamentally an enumeration, not a targeted lookup.
 - **`search()` uses the same token-overlap scoring as the `Storage` protocol's own
-  default strategy** (rather than importing it, since it lives outside the `strands
-  .storage` package's declared `__all__`). This means `search` on `AerospikeStorage`
+  default strategy** (rather than importing it, since it lives outside the
+  `strands.storage` package's declared `__all__`). This means `search` on `AerospikeStorage`
   fetches every key's content, like the default strategy does for any
   `Storage`-backed store — see `AerospikeMemoryStore` below for the case where a
   richer, server-side-narrowed alternative was worth building specifically because
@@ -92,7 +92,7 @@ orchestrators, which `SnapshotSessionManager` explicitly does not.
 - **The session record carries `aids` / `maids` list bins** (agent ids, multi-agent
   ids), appended atomically via a CDT `list_append` operation whenever
   `create_agent` / `create_multi_agent` runs. `delete_session` reads these two lists
-  plus each agent's message count to build the *exact* set of keys to remove, then
+  plus each agent's message count to build the _exact_ set of keys to remove, then
   issues one `batch_remove` — again, no scan.
 - Each record stores its payload as a single JSON-serialized `d` bin (matching
   `FileSessionManager` / `S3SessionManager`'s JSON-blob approach) rather than
@@ -109,8 +109,8 @@ server-side:
 
 - Each entry's content is tokenized into a `tok` list bin, with an Aerospike **list
   secondary index** on it (created idempotently in `initialize()`, swallowing
-  `IndexFoundError`). A query token is looked up via `predicates.contains(...,
-  INDEX_TYPE_LIST, token)`, which uses the index rather than scanning.
+  `IndexFoundError`). A query token is looked up via
+  `predicates.contains(..., INDEX_TYPE_LIST, token)`, which uses the index rather than scanning.
 - All of a store's entries live in one shared, configurable set (default
   `strands_memory`) alongside every other named store on the same cluster, keyed
   `<name>:<slug>`. A query additionally applies a compiled filter expression

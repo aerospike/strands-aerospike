@@ -171,13 +171,13 @@ A Python package that implements the Strands Agents SDK's three pluggable persis
 
 ## Component Responsibilities
 
-| Component | Responsibility | File |
-|-----------|----------------|------|
-| `AerospikeStorage` | KV store for snapshots, plugin state; chunking for large values | `src/strands_aerospike/storage.py` |
-| `AerospikeSessionManager` | Message-log persistence for single/multi-agent sessions | `src/strands_aerospike/session_manager.py` |
-| `AerospikeMemoryStore` | Named memory entries with server-side lexical search via secondary indexes | `src/strands_aerospike/memory_store.py` |
-| `get_client()` | Process-wide Aerospike client factory with memoization | `src/strands_aerospike/_client.py` |
-| `validate_identifier()` | Validation for composite session/agent keys (rejects `:`) | `src/strands_aerospike/_keys.py` |
+| Component                 | Responsibility                                                             | File                                       |
+| ------------------------- | -------------------------------------------------------------------------- | ------------------------------------------ |
+| `AerospikeStorage`        | KV store for snapshots, plugin state; chunking for large values            | `src/strands_aerospike/storage.py`         |
+| `AerospikeSessionManager` | Message-log persistence for single/multi-agent sessions                    | `src/strands_aerospike/session_manager.py` |
+| `AerospikeMemoryStore`    | Named memory entries with server-side lexical search via secondary indexes | `src/strands_aerospike/memory_store.py`    |
+| `get_client()`            | Process-wide Aerospike client factory with memoization                     | `src/strands_aerospike/_client.py`         |
+| `validate_identifier()`   | Validation for composite session/agent keys (rejects `:`)                  | `src/strands_aerospike/_keys.py`           |
 
 ## Pattern Overview
 
@@ -282,6 +282,7 @@ A Python package that implements the Strands Agents SDK's three pluggable persis
 ## Project Skills
 
 No project skills found. Add skills to any of: `.claude/skills/`, `.agents/skills/`, `.cursor/skills/`, `.github/skills/`, or `.codex/skills/` with a `SKILL.md` index file.
+
 <!-- GSD:skills-end -->
 
 <!-- GSD:workflow-start source:GSD defaults -->
@@ -297,6 +298,7 @@ Use these entry points:
 - `/gsd-execute-phase` for planned phase work
 
 Do not make direct repo edits outside a GSD workflow unless the user explicitly asks to bypass it.
+
 <!-- GSD:workflow-end -->
 
 <!-- GSD:profile-start -->
@@ -305,4 +307,5 @@ Do not make direct repo edits outside a GSD workflow unless the user explicitly 
 
 > Profile not yet configured. Run `/gsd-profile-user` to generate your developer profile.
 > This section is managed by `generate-claude-profile` -- do not edit manually.
+
 <!-- GSD:profile-end -->
