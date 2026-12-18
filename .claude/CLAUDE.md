@@ -30,7 +30,7 @@ A Python package that implements the Strands Agents SDK's three pluggable persis
 - Python 3.10 or higher (enforced via `requires-python = ">=3.10"` in `pyproject.toml`)
 - uv (preferred, fast dependency resolver)
 - pip (supported via standard Python packaging)
-- Lockfile: `uv.lock` (version 1, ~1MB pinned dependency tree)
+- Lockfile: `uv.lock` (pinned dependency tree for the integration)
 
 ## Frameworks
 
@@ -40,18 +40,12 @@ A Python package that implements the Strands Agents SDK's three pluggable persis
 - pytest-asyncio >= 0.24.0, < 1.5.0 - Async test fixture support (`asyncio_mode = "auto"` in `pyproject.toml`)
 - ruff >= 0.13.0, < 0.17.0 - Fast linter and formatter (Python code style enforcer)
 - mypy >= 1.15.0, < 3.0.0 - Static type checker (strict mode enabled: `disallow_untyped_defs = true`)
-- matplotlib >= 3.9.0, < 4.0.0 - Histogram plotting for performance reports
-- moto[server] >= 5.1.0, < 6.0.0 - Mock S3 server for S3Storage/S3SessionManager benchmarks
-- boto3 >= 1.34.0, < 2.0.0 - AWS SDK (used with moto for local S3 operations)
-- markdown >= 3.6, < 4.0.0 - Markdown report generation
-- xhtml2pdf >= 0.2.14, < 0.3.0 - PDF rendering from HTML (generates REPORT.pdf from REPORT.html)
 
 ## Key Dependencies
 
 - aerospike 19.2.2 - Licensed separately; handles all read/write/search operations against Aerospike cluster
 - aerospike-helpers (pinned transitively) - Expression builders, batch operations, list operations (see `storage.py`, `session_manager.py`, `memory_store.py`)
 - strands-agents >= 1.0.0 - Defines the protocol interfaces this package implements (`strands.storage.Storage`, `strands.session.session_manager.SessionManager`, `strands.memory.types.MemoryStore`)
-- aiohttp - Async HTTP client (transitive from boto3/moto stack for S3)
 - typing-extensions - Type hints backports (Python < 3.13 compatibility)
 
 ## Configuration
@@ -59,8 +53,7 @@ A Python package that implements the Strands Agents SDK's three pluggable persis
 - Default Aerospike hosts: `127.0.0.1:3000` (overrideable via `hosts=` argument to constructors)
 - Default namespace: `test` (must exist on the Aerospike server; set via `namespace=` argument)
 - No environment variables required for core functionality
-- AWS credentials (only used in benchmarks): `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, `AWS_ENDPOINT_URL_S3` (auto-set by moto context manager in `benchmark/backends.py`)
-- `pyproject.toml` - Project metadata, dependency groups (dev, benchmark), build config (hatchling backend)
+- `pyproject.toml` - Project metadata, optional dependencies (`dev`, `vector`), and build config (Hatchling)
 - `ruff.toml` config in `pyproject.toml`:
 - `mypy` config in `pyproject.toml`:
 
@@ -71,8 +64,7 @@ A Python package that implements the Strands Agents SDK's three pluggable persis
 - 15000 open file descriptors recommended (set via `ulimit nofile=15000:15000` in container startup)
 - Running Aerospike CE container (see `scripts/start_aerospike_ce.sh`):
 - Local Aerospike CE container must be running
-- Available disk space for 10GB bulk-tier data (default; tunable via `--bulk-target-gb` flag)
-- Generates: `reports/REPORT.md`, `reports/REPORT.html`, `reports/REPORT.pdf`, `reports/histograms/*.png`
+- Keep the benchmark harness, dependencies, and reports in `~/git/aerospike-benchmarks/strands-aerospike/`, not this checkout.
 
 <!-- GSD:stack-end -->
 
@@ -179,13 +171,13 @@ A Python package that implements the Strands Agents SDK's three pluggable persis
 
 ## Component Responsibilities
 
-| Component | Responsibility | File |
-|-----------|----------------|------|
-| `AerospikeStorage` | KV store for snapshots, plugin state; chunking for large values | `src/strands_aerospike/storage.py` |
-| `AerospikeSessionManager` | Message-log persistence for single/multi-agent sessions | `src/strands_aerospike/session_manager.py` |
-| `AerospikeMemoryStore` | Named memory entries with server-side lexical search via secondary indexes | `src/strands_aerospike/memory_store.py` |
-| `get_client()` | Process-wide Aerospike client factory with memoization | `src/strands_aerospike/_client.py` |
-| `validate_identifier()` | Validation for composite session/agent keys (rejects `:`) | `src/strands_aerospike/_keys.py` |
+| Component                 | Responsibility                                                             | File                                       |
+| ------------------------- | -------------------------------------------------------------------------- | ------------------------------------------ |
+| `AerospikeStorage`        | KV store for snapshots, plugin state; chunking for large values            | `src/strands_aerospike/storage.py`         |
+| `AerospikeSessionManager` | Message-log persistence for single/multi-agent sessions                    | `src/strands_aerospike/session_manager.py` |
+| `AerospikeMemoryStore`    | Named memory entries with server-side lexical search via secondary indexes | `src/strands_aerospike/memory_store.py`    |
+| `get_client()`            | Process-wide Aerospike client factory with memoization                     | `src/strands_aerospike/_client.py`         |
+| `validate_identifier()`   | Validation for composite session/agent keys (rejects `:`)                  | `src/strands_aerospike/_keys.py`           |
 
 ## Pattern Overview
 
@@ -290,6 +282,7 @@ A Python package that implements the Strands Agents SDK's three pluggable persis
 ## Project Skills
 
 No project skills found. Add skills to any of: `.claude/skills/`, `.agents/skills/`, `.cursor/skills/`, `.github/skills/`, or `.codex/skills/` with a `SKILL.md` index file.
+
 <!-- GSD:skills-end -->
 
 <!-- GSD:workflow-start source:GSD defaults -->
@@ -305,6 +298,7 @@ Use these entry points:
 - `/gsd-execute-phase` for planned phase work
 
 Do not make direct repo edits outside a GSD workflow unless the user explicitly asks to bypass it.
+
 <!-- GSD:workflow-end -->
 
 <!-- GSD:profile-start -->
@@ -313,4 +307,5 @@ Do not make direct repo edits outside a GSD workflow unless the user explicitly 
 
 > Profile not yet configured. Run `/gsd-profile-user` to generate your developer profile.
 > This section is managed by `generate-claude-profile` -- do not edit manually.
+
 <!-- GSD:profile-end -->

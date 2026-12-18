@@ -1,27 +1,28 @@
-"""Shared fixtures for the integration test suite.
+"""Shared fixtures for the top-level tests that use the legacy client.
 
-Every test in this suite requires a real Aerospike server (see
-``scripts/start_aerospike_ce.sh``). The session-scoped ``client`` fixture connects
-once; if the connection fails, the whole session is skipped so contributors without
-the container running still get a clean (skipped) run rather than a hard failure.
+These tests need a dedicated Aerospike server (see ``scripts/start_aerospike_ce.sh``).
+Tests in subdirectories do not use this suite's connection or truncation fixtures.
 """
 
 from __future__ import annotations
 
 from collections.abc import Iterator
+from pathlib import Path
 
 import aerospike
 import pytest
+from aerospike import exception as aerospike_exception
 
 _TEST_HOSTS = [("127.0.0.1", 3000)]
 _TEST_NAMESPACE = "test"
+_LEGACY_TEST_DIR = Path(__file__).parent
 
 
 def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
-    """Mark every collected test as an integration test."""
-    marker = pytest.mark.integration
+    """Retain the integration mark for the legacy top-level suite."""
     for item in items:
-        item.add_marker(marker)
+        if item.path.parent == _LEGACY_TEST_DIR:
+            item.add_marker(pytest.mark.integration)
 
 
 @pytest.fixture(scope="session")
@@ -29,7 +30,7 @@ def client() -> Iterator[aerospike.Client]:
     """A connected Aerospike client, or a session-wide skip if unreachable."""
     try:
         connected = aerospike.client({"hosts": _TEST_HOSTS}).connect()
-    except aerospike.exception.ClientError as error:
+    except aerospike_exception.ClientError as error:
         pytest.skip(f"Aerospike server not reachable at {_TEST_HOSTS}: {error}")
         return
     yield connected
@@ -43,8 +44,12 @@ def namespace() -> str:
 
 
 @pytest.fixture(autouse=True)
-def _truncate_sets(client: aerospike.Client) -> Iterator[None]:
-    """Truncate every set this suite writes to before each test, for isolation."""
+def _truncate_sets(request: pytest.FixtureRequest) -> Iterator[None]:
+    """After a top-level test, truncate the sets written by the legacy suite."""
+    if request.node.path.parent != _LEGACY_TEST_DIR:
+        yield
+        return
+    client = request.getfixturevalue("client")
     yield
     for set_name in (
         "strands_storage",
@@ -54,5 +59,5 @@ def _truncate_sets(client: aerospike.Client) -> Iterator[None]:
     ):
         try:
             client.truncate(_TEST_NAMESPACE, set_name, 0)
-        except aerospike.exception.AerospikeError:
+        except aerospike_exception.AerospikeError:
             pass

@@ -1,23 +1,13 @@
 # strands-aerospike
 
-Aerospike-backed storage, session, and memory backends for the
-[Strands Agents](https://github.com/strands-agents/harness-sdk) Python SDK.
+Aerospike-backed persistence for the [Strands Agents](https://github.com/strands-agents/harness-sdk) Python SDK.
 
-This package implements Strands' existing pluggable persistence interfaces against
-Aerospike — it does not fork or patch the SDK itself. See [docs/DESIGN.md](docs/DESIGN.md)
-for the data model and the reasoning behind it.
+The package implements three Strands persistence interfaces:
 
-- `AerospikeStorage` — the unified `strands.storage.Storage` interface (used for
-  snapshots, plugin state, and anything else that needs a generic byte KV store).
-- `AerospikeSessionManager` — a message-log `SessionManager`/`SessionRepository`,
-  covering single agents and multi-agent orchestrators.
-- `AerospikeMemoryStore` — a `MemoryStore` for `strands.memory.MemoryManager`,
-  with server-side lexical search via an Aerospike list secondary index.
-
-> **No vector/embedding search.** Aerospike's vector-search story (AVS) is
-> being deprecated with no settled replacement yet, so `AerospikeMemoryStore` does
-> lexical (keyword) search only. Pair it with a dedicated vector store if you need
-> semantic similarity search.
+- **`AerospikeStorage`** implements `strands.storage.Storage` for byte values, with prefix listing and large-value chunking.
+- **`AerospikeSessionManager`** implements session persistence for sessions, agents, messages, and multi-agent state.
+- **`AerospikeMemoryStore`** implements `strands.memory.MemoryStore` for named memory stores, with lexical search.
+- The optional **`AerospikeVectorMemoryStore`** implements the same memory interface with semantic search.
 
 ## Install
 
@@ -25,86 +15,122 @@ for the data model and the reasoning behind it.
 pip install strands-aerospike
 ```
 
-## Run Aerospike locally
+The base install requires Python 3.10 or later and an Aerospike namespace. The three legacy-client backends use
+`127.0.0.1:3000` by default; pass `hosts=[("host", 3000)]` to connect to another
+cluster, or pass an existing Aerospike client with `client=`.
 
-```bash
-./scripts/start_aerospike_ce.sh
-```
-
-This starts a single-node Aerospike Community Edition container on `127.0.0.1:3000`
-with a `test` namespace, the same one the test suite and the examples below use.
-Equivalent one-liner, if you'd rather not use the script:
-
-```bash
-docker run -d --name aerospike-ce --ulimit nofile=15000:15000 \
-  -p 3000-3002:3000-3002 aerospike/aerospike-server:latest
-```
-
-## Quickstart
+## Use `AerospikeStorage`
 
 ```python
-from strands import Agent
-from strands.memory import MemoryManager
-from strands_aerospike import AerospikeMemoryStore, AerospikeSessionManager, AerospikeStorage
+import asyncio
 
-session_manager = AerospikeSessionManager(session_id="my-session", namespace="test")
-memory_store = AerospikeMemoryStore(name="agent-memory", namespace="test")
-
-agent = Agent(
-    session_manager=session_manager,
-    memory_manager=MemoryManager(stores=[memory_store]),
-)
-
-agent("Remember that I prefer concise answers.")
-```
-
-All three components share one process-wide Aerospike client by default (see
-[docs/DESIGN.md](docs/DESIGN.md#client-lifecycle)); pass `hosts=[("host", 3000)]` to
-point at a real cluster, or `client=your_aerospike_client` to supply your own.
-
-### AerospikeStorage on its own
-
-```python
 from strands_aerospike import AerospikeStorage
 
-storage = AerospikeStorage(namespace="test")
-await storage.write("session/abc/state.json", b"...")
-data = await storage.read("session/abc/state.json")
+
+async def main() -> None:
+    storage = AerospikeStorage(namespace="test")
+    await storage.write("agent/state", b"ready")
+    state = await storage.read("agent/state")
+    print(state)
+
+
+asyncio.run(main())
 ```
 
-## Testing
+## Use semantic memory (optional)
+
+`AerospikeVectorMemoryStore` requires Python 3.11+ and an Aerospike cluster where
+**every node** supports vector bins and ranked queries (Aerospike Server 8.2.1+).
+The `vector` extra installs the published async
+[Aerospike Python SDK 1.1.x](https://pypi.org/project/aerospike-sdk/) (1.1.0 in the lockfile)
+rather than using the legacy `aerospike` client for vector operations. The base
+install and lexical search are unchanged.
+
+Python 3.10 supports only the base install. Select Python 3.11 or newer before
+installing the `vector` extra. From a repository checkout, run:
 
 ```bash
-./scripts/start_aerospike_ce.sh
-pip install -e ".[dev]"
-pytest
+python -m pip install ".[vector]"
 ```
 
-Tests are integration tests against a real server (see
-[docs/DESIGN.md](docs/DESIGN.md#testing)); without the container running, the suite
-skips cleanly instead of failing.
+Alternatively, use the locked uv environment, which selects Python 3.11:
+
+```bash
+uv sync --locked --python 3.11 --extra vector
+```
+
+Pass an async embedder and a connected cluster. The embedder must return one
+nonempty sequence of finite numbers per string, with the same model and
+dimensions for stored entries and queries. The store validates the result as
+a nonzero `FLOAT32` vector; invalid outputs and embedder exceptions propagate.
+Set `embedding_dimensions` to enforce the model's output size across store
+instances and restarts. If omitted, each instance uses the dimension count of
+its first valid embedding.
+The toy embedder below needs no model or network service:
+
+```python
+import asyncio
+
+from aerospike_sdk import ClusterDefinition
+
+from strands_aerospike.vector_memory_store import AerospikeVectorMemoryStore
+
+
+async def embed(text: str) -> list[float]:
+    # Demo only: replace with your application's async embedding provider.
+    return [float("concise" in text.lower()), 1.0]
+
+
+async def main() -> None:
+    async with ClusterDefinition("127.0.0.1", 3000).connect() as cluster:
+        memory = AerospikeVectorMemoryStore(
+            name="preferences-v1",
+            namespace="test",
+            cluster=cluster,
+            embedder=embed,
+            embedding_dimensions=2,
+        )
+        await memory.initialize()
+        await memory.add("The user prefers concise answers.", metadata={"source": "demo"})
+        print(await memory.search("concise replies", {"max_search_results": 5}))
+
+
+asyncio.run(main())
+```
+
+Reuse the caller-owned cluster for multiple stores and keep it open for their
+lifetimes. Pass `memory` to `MemoryManager(stores=[memory])` to use it in a
+Strands agent. Automatic extraction is off by default; `extraction=True` uses
+Strands' default model extractor. Each distinct text is a separate entry, unlike
+the heading-merging lexical store. [Design notes](docs/DESIGN.md#aerospikevectormemorystore)
+cover sizing and the cost of scan-and-rank search.
+
+## Use with a Strands agent
+
+```python
+import asyncio
+
+from strands import Agent
+from strands.memory import MemoryManager
+from strands_aerospike import AerospikeMemoryStore, AerospikeSessionManager
+
+
+async def main() -> None:
+    session_manager = AerospikeSessionManager(session_id="my-session", namespace="test")
+    memory_store = AerospikeMemoryStore(name="agent-memory", namespace="test")
+    await memory_store.initialize()
+
+    agent = Agent(
+        session_manager=session_manager,
+        memory_manager=MemoryManager(stores=[memory_store]),
+    )
+    await agent.invoke_async("Remember that I prefer concise answers.")
+
+
+asyncio.run(main())
+```
 
 ## Benchmarks
 
-[reports/REPORT.md](reports/REPORT.md) quantifies how `AerospikeStorage`,
-`AerospikeSessionManager`, and `AerospikeMemoryStore` perform against every other
-`Storage`/`SessionRepository`/`MemoryStore` backend `strands-agents` ships
-(`InMemoryStorage`, `LocalFileStorage`, `S3Storage`, `FileSessionManager`,
-`S3SessionManager`, `FileMemoryStore`), across four data-volume scales per subsystem --
-the largest a configurable multi-gigabyte "bulk" tier (10GB by default for the Storage
-interface; see `reports/REPORT.md`'s environment section for how each subsystem's bulk
-tier is sized) -- with latency histograms under `reports/histograms/`.
-
-The same content also renders as `reports/REPORT.html` (open it directly in a
-browser, or serve `reports/` locally, for a far more legible read than the raw
-Markdown) and `reports/REPORT.pdf` (landscape, for sharing or printing) — all
-three are generated from one Markdown string, so there's nothing to keep in
-sync between them.
-
-Regenerate it from a clean run:
-
-```bash
-./scripts/start_aerospike_ce.sh
-uv pip install --python .venv/bin/python -e ".[dev,benchmark]" -e ../harness-sdk/strands-py
-.venv/bin/python benchmark/benchmark.py
-```
+The benchmark harness, run instructions, and generated reports are maintained
+in the sibling `aerospike-benchmarks` checkout, under `strands-aerospike/`.

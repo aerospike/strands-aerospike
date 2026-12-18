@@ -4,9 +4,8 @@ Search is lexical, not vector-similarity: content is tokenized into a ``tok`` li
 bin with a list-element secondary index, and a query looks up matching records per
 token via that index rather than fetching every record and scoring client-side (the
 default ``KeywordSearchStrategy`` behavior other ``Storage``-backed stores fall back
-to). Aerospike's vector-search story (Aerospike Vector Search) is being deprecated
-with no settled replacement yet, so this store does not offer semantic/embedding
-search -- pair it with a dedicated vector store for that access pattern if needed.
+to). This store does not use embeddings; for semantic search, see the optional
+``AerospikeVectorMemoryStore`` in ``strands_aerospike.vector_memory_store``.
 """
 
 from __future__ import annotations
