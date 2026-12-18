@@ -42,7 +42,7 @@ asyncio.run(main())
 `AerospikeVectorMemoryStore` requires Python 3.11+ and an Aerospike cluster where
 **every node** supports vector bins and ranked queries (Aerospike Server 8.2.1+).
 The `vector` extra installs the published async
-[Aerospike Python SDK 1.1.0](https://pypi.org/project/aerospike-sdk/1.1.0/)
+[Aerospike Python SDK 1.1.x](https://pypi.org/project/aerospike-sdk/) (1.1.0 in the lockfile)
 rather than using the legacy `aerospike` client for vector operations. The base
 install and lexical search are unchanged.
 
@@ -63,6 +63,9 @@ Pass an async embedder and a connected cluster. The embedder must return one
 nonempty sequence of finite numbers per string, with the same model and
 dimensions for stored entries and queries. The store validates the result as
 a nonzero `FLOAT32` vector; invalid outputs and embedder exceptions propagate.
+Set `embedding_dimensions` to enforce the model's output size across store
+instances and restarts. If omitted, each instance uses the dimension count of
+its first valid embedding.
 The toy embedder below needs no model or network service:
 
 ```python
@@ -85,6 +88,7 @@ async def main() -> None:
             namespace="test",
             cluster=cluster,
             embedder=embed,
+            embedding_dimensions=2,
         )
         await memory.initialize()
         await memory.add("The user prefers concise answers.", metadata={"source": "demo"})
@@ -125,3 +129,8 @@ async def main() -> None:
 
 asyncio.run(main())
 ```
+
+## Benchmarks
+
+The benchmark harness, run instructions, and generated reports are maintained
+in the sibling `aerospike-benchmarks` checkout, under `strands-aerospike/`.

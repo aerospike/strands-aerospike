@@ -25,10 +25,10 @@ any extra wiring. An app that wants explicit control (its own lifecycle, TLS con
 custom policies) can construct an `aerospike.Client` itself and pass it to every
 component's `client=` argument instead.
 
-The vector store uses the separate async Aerospike Python SDK, pinned to the
-published `aerospike-sdk==1.1.0` in the `vector` extra. Callers own the connected
-`Cluster` and can share it across stores; each store creates one logical session
-for all its reads and writes, with optional `Behavior` settings.
+The vector store uses the separate async Aerospike Python SDK. The `vector`
+extra allows 1.1.x releases, and the lockfile selects 1.1.0. Callers own the
+connected `Cluster` and can share it across stores; each store creates one
+logical session for all its reads and writes, with optional `Behavior` settings.
 
 ## AerospikeStorage
 
@@ -157,10 +157,14 @@ server-side:
   node (Aerospike Server 8.2.1+).
 - **Keep one embedding space per store.** The application supplies the embedder
   and must use the same model, preprocessing, and dimensions for add and
-  search. Different dimensions cannot be scored, and models with the same
-  dimensions may silently produce incomparable scores. When switching models
-  or dimensions, re-embed and reingest the text into a fresh store name, then
-  switch retrieval to that store. There is no automatic migration or backfill.
+  search. Set `embedding_dimensions` consistently across instances of the
+  same store to reject mismatches before a write or query. If omitted, the first
+  valid embedding sets the dimension count for that instance only; the store
+  does not persist or look up the count. Existing incompatible records cannot
+  be scored, and models with the same dimensions may silently produce
+  incomparable scores. When switching models or dimensions, re-embed and
+  reingest the text into a fresh store name, then switch retrieval to that
+  store. There is no automatic migration or backfill.
 
 ## Testing
 

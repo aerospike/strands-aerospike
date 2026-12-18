@@ -8,7 +8,7 @@ import pytest
 
 pytest.importorskip("aerospike_sdk")
 
-from aerospike_sdk import Cluster, ClusterDefinition, ConnectionError, DataSet  # noqa: E402
+from aerospike_sdk import Cluster, ClusterDefinition, ConnectionError, DataSet, Vector  # noqa: E402
 
 from strands_aerospike.vector_memory_store import AerospikeVectorMemoryStore  # noqa: E402
 
@@ -56,7 +56,13 @@ async def test_rank_limit_metadata_isolation_and_dedup(cluster: Cluster) -> None
 
     def scoped(scope: str, embedder: Callable[[str], Awaitable[list[float]]] = _embed) -> AerospikeVectorMemoryStore:
         return AerospikeVectorMemoryStore(
-            name=scope, namespace=namespace, set=_SET, cluster=cluster, embedder=embedder, max_search_results=2
+            name=scope,
+            namespace=namespace,
+            set=_SET,
+            cluster=cluster,
+            embedder=embedder,
+            embedding_dimensions=2,
+            max_search_results=2,
         )
 
     store = scoped(name)
@@ -84,7 +90,17 @@ async def test_rank_limit_metadata_isolation_and_dedup(cluster: Cluster) -> None
         retry_id = await same_store.add(_FIRST, {"source": ["café", 2]})
         written_ids.add(retry_id)
         assert retry_id == best_id
-        await add(bad_dimension_store, "Incompatible vector")
+        with pytest.raises(ValueError, match="Expected 2 embedding dimensions, got 3"):
+            await add(bad_dimension_store, _FIRST)
+
+        # Simulate a legacy record written without dimension validation.
+        legacy_id = uuid4().hex
+        written_ids.add(legacy_id)
+        await (
+            session.upsert(dataset.id(legacy_id))
+            .put({"store": name, "txt": "Incompatible vector", "embedding": Vector([1.0, 0.0, 1.0])})
+            .first_or_raise()
+        )
 
         entries = await store.search(_QUERY)
         assert [(entry.content, entry.metadata) for entry in entries] == [

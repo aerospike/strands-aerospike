@@ -10,13 +10,8 @@ CONTAINER_NAME="${1:-strands-aerospike-ce}"
 IMAGE="aerospike/aerospike-server:latest"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# The image's default "test" namespace caps storage at 4GB (STORAGE_GB) with 1GB of
-# primary-index memory (MEM_GB) -- too small for benchmark/benchmark.py's 10GB "bulk" scale
-# tier. Additionally, the default write-flush-queue depth (max-write-cache, 64MB) is too small
-# to absorb the backlog from a 10GB bulk-tier seed burst, causing DeviceOverload on subsequent
-# writes even after seeding completes. Override all three here; raise further via the
-# environment (e.g. STORAGE_GB=120 MEM_GB=4 MAX_WRITE_CACHE_MB=1024 ./scripts/start_aerospike_ce.sh)
-# when --bulk-target-gb goes up.
+# Override the image defaults for storage, primary-index memory, and the
+# write-flush queue. The environment can further adjust these for local tests.
 STORAGE_GB="${STORAGE_GB:-20}"
 MEM_GB="${MEM_GB:-2}"
 MAX_WRITE_CACHE_MB="${MAX_WRITE_CACHE_MB:-512}"
@@ -24,7 +19,7 @@ MAX_WRITE_CACHE_MB="${MAX_WRITE_CACHE_MB:-512}"
 # Optional: point the "test" namespace at a raw block device instead of the image's
 # file-backed default (STORAGE_GB/filesize above). Device mode skips filesystem overhead
 # and avoids double-buffering through the host's page cache -- closer to what a production
-# deployment sees, which matters for benchmark/ numbers more than for correctness tests.
+# deployment sees.
 # Off by default; set AEROSPIKE_DEVICE=/dev/xvdb (e.g. AEROSPIKE_DEVICE=/dev/nvme1n1
 # ./scripts/start_aerospike_ce.sh) to opt in. On AWS Nitro-based EC2 instances, a volume
 # attached at /dev/sdX or /dev/xvdX is renamed to /dev/nvmeYn1 by the kernel -- the

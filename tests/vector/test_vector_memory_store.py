@@ -119,6 +119,45 @@ async def test_invalid_embeddings_fail_before_access(
     transport.query.assert_not_awaited()
 
 
+@pytest.mark.parametrize("dimensions", [0, -1, True])
+def test_reject_invalid_embedding_dimensions(cluster: Mock, dimensions: int) -> None:
+    with pytest.raises(ValueError, match="embedding_dimensions must be a positive integer"):
+        AerospikeVectorMemoryStore(
+            name="memory", namespace="test", cluster=cluster, embedder=_embed, embedding_dimensions=dimensions
+        )
+    cluster.create_session.assert_not_called()
+
+
+async def test_configured_dimensions_reject_mismatches_before_access(
+    cluster: Mock, session: Mock, transport: Mock
+) -> None:
+    store = AerospikeVectorMemoryStore(
+        name="memory", namespace="test", cluster=cluster, embedder=_embed, embedding_dimensions=3
+    )
+    with pytest.raises(ValueError, match="Expected 3 embedding dimensions, got 2"):
+        await store.add("entry")
+    with pytest.raises(ValueError, match="Expected 3 embedding dimensions, got 2"):
+        await store.search("query")
+    session.upsert.assert_not_called()
+    transport.query.assert_not_awaited()
+
+
+@pytest.mark.parametrize("first_operation", ["add", "search"])
+async def test_inferred_dimensions_apply_to_both_operations(
+    cluster: Mock, session: Mock, stream_context: MagicMock, first_operation: str
+) -> None:
+    embedder = AsyncMock(side_effect=[[1.0, 0.5], [1.0], [1.0, 0.5, 1.0]])
+    store = AerospikeVectorMemoryStore(name="memory", namespace="test", cluster=cluster, embedder=embedder)
+    await getattr(store, first_operation)("first")
+
+    with pytest.raises(ValueError, match="Expected 2 embedding dimensions, got 1"):
+        await store.add("other entry")
+    with pytest.raises(ValueError, match="Expected 2 embedding dimensions, got 3"):
+        await store.search("query")
+    assert session.upsert.call_count == int(first_operation == "add")
+    assert stream_context.__aenter__.await_count == int(first_operation == "search")
+
+
 async def test_client_supplied_embedder_failure_propagates(cluster: Mock, transport: Mock) -> None:
     failure = AerospikeError("embedder unavailable")
     store = AerospikeVectorMemoryStore(

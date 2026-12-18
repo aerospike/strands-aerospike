@@ -14,7 +14,7 @@ try:
     from aerospike_sdk import AerospikeError, BinDataType, DataSet, Exp, Vector, VectorDistanceMetric, VectorElementType
 except ImportError as error:
     raise ImportError(
-        "AerospikeVectorMemoryStore requires Python 3.11+ and aerospike-sdk==1.1.0. "
+        "AerospikeVectorMemoryStore requires Python 3.11+ and aerospike-sdk~=1.1.0. "
         'From a checkout, run `python -m pip install ".[vector]"` '
         "or `uv sync --locked --python 3.11 --extra vector`. "
         "Use `strands-aerospike[vector]` only with a published release that provides the extra."
@@ -60,6 +60,7 @@ class AerospikeVectorMemoryStore(MemoryStore):
         namespace: str,
         cluster: Cluster,
         embedder: Callable[[str], Awaitable[Sequence[float]]],
+        embedding_dimensions: int | None = None,
         set: str = "strands_vector_memory",
         behavior: Behavior | None = None,
         writable: bool = True,
@@ -77,6 +78,9 @@ class AerospikeVectorMemoryStore(MemoryStore):
                 real numbers for a string. Use the same model and dimensions
                 for entries and queries. Vectors are stored as nonzero FLOAT32;
                 callable and vector-validation errors propagate to the caller.
+            embedding_dimensions: Expected positive dimension count for entries
+                and queries. If omitted, the first valid embedding fixes the count
+                for this instance. Set it explicitly when reopening or sharing a store.
             set: Dedicated vector memory set, distinct from the lexical store.
             behavior: Optional session policies (e.g. query timeouts).
             writable: Whether the store accepts writes.
@@ -87,6 +91,12 @@ class AerospikeVectorMemoryStore(MemoryStore):
         """
         if not name or not namespace or not set:
             raise ValueError("name, namespace, and set must be nonempty")
+        if embedding_dimensions is not None and (
+            isinstance(embedding_dimensions, bool)
+            or not isinstance(embedding_dimensions, int)
+            or embedding_dimensions < 1
+        ):
+            raise ValueError("embedding_dimensions must be a positive integer")
         self.name = name
         self.description = description
         self.max_search_results = None if max_search_results is None else _validate_limit(max_search_results)
@@ -96,6 +106,7 @@ class AerospikeVectorMemoryStore(MemoryStore):
         self._cluster = cluster
         self._session = cluster.create_session(behavior)
         self._embedder = embedder
+        self._embedding_dimensions = embedding_dimensions
 
     async def initialize(self) -> None:
         """Verify cluster capabilities before use; no index is needed.
@@ -116,6 +127,12 @@ class AerospikeVectorMemoryStore(MemoryStore):
         # Check after converting: tiny nonzero inputs can round to zero.
         if not any(vector):
             raise ValueError("Cosine similarity requires a nonzero FLOAT32 embedding")
+        dimensions = len(vector)
+        expected = self._embedding_dimensions
+        if expected is None:
+            self._embedding_dimensions = dimensions
+        elif dimensions != expected:
+            raise ValueError(f"Expected {expected} embedding dimensions, got {dimensions}")
         return vector
 
     async def add(self, content: str, metadata: Metadata | None = None) -> str:
@@ -132,7 +149,7 @@ class AerospikeVectorMemoryStore(MemoryStore):
             StorageError: If the store is read-only or Aerospike fails the write.
             TypeError: If metadata is not a dictionary or contains non-JSON types.
             ValueError: If metadata cannot be serialized as valid JSON, or the
-                embedding is not a valid nonzero FLOAT32 vector.
+                embedding is not a valid nonzero FLOAT32 vector of the expected size.
 
         Exceptions from the supplied embedder propagate unchanged.
         """
@@ -172,7 +189,7 @@ class AerospikeVectorMemoryStore(MemoryStore):
             StorageError: If Aerospike fails the search or a scored record has
                 invalid text or metadata.
             ValueError: If the result limit is invalid or the embedding is not a
-                valid nonzero FLOAT32 vector.
+                valid nonzero FLOAT32 vector of the expected size.
 
         Exceptions from the supplied embedder propagate unchanged.
         """
